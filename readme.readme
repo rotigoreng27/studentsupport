@@ -1,0 +1,51 @@
+Aplikasi web berbasis Node.js, Express, EJS, dan MySQL untuk membantu siswa melaporkan kondisi serta kendalanya secara pribadi, sekaligus memudahkan petugas (BK/wali kelas) memantau dan menindaklanjuti pengajuan dengan menjaga privasi data siswa.
+
+Fitur Utama:
+
+Autentikasi & Hak Akses: Login terenkripsi (bcrypt) dengan pemisahan akses berbasis peran (siswa dan petugas).
+
+Siswa (/siswa/*): Mengisi dan mengubah formulir kondisi, mengunggah foto pendukung (JPG/PNG/WEBP, maks. 5 MB) dengan pratinjau langsung, serta memantau status dan pesan tindak lanjut.
+
+Petugas (/petugas/*): Melihat daftar & detail pengajuan beserta foto lampiran, mengubah status, mengirim pesan ke siswa, menulis catatan internal rahasia, melihat dashboard rekapitulasi, mengekspor laporan Excel (.xlsx) tanpa data pribadi siswa, serta memantau audit_log.
+
+Teknologi"
+
+Backend: Node.js, Express.js, EJS
+
+Database: MySQL (mysql2/promise)
+
+Library: express-session, bcrypt, multer, exceljs, dotenv
+
+Cara Menjalankan:
+
+Instal dependensi:
+
+npm install
+
+
+Siapkan database:
+Buat database MySQL baru lalu impor struktur tabel dari file skema.sql.
+
+Atur file .env:
+
+PORT=3000
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=
+DB_NAME=student_support
+SESSION_SECRET=rahasia_session
+
+
+Isi akun awal (opsional) & jalankan server:
+
+node seed.js
+node app.js
+
+
+Buka http://localhost:3000/login di browser.
+
+Identitas
+
+Nama: I Made Ari Dewanta Kusuma (XI RPL C / 11)
+
+Sekolah: SMK Negeri 8 Malang — Tahun Pelajaran 2026/2027

@@ -1,0 +1,43 @@
+<%- include('partials/head', { judul: 'Daftar Akun', tanpaBilah: true }) %>
+<main id="isi" class="masuk">
+  <div class="masuk-kotak">
+    <span class="merek">Dukungan Siswa</span>
+    <div class="panel">
+      <h1>Daftar Akun</h1>
+      <p class="redup">Buat akun baru untuk mengakses layanan dukungan siswa.</p>
+
+      <% if (error) { %>
+        <div class="pemberitahuan galat" role="alert"><%= error %></div>
+      <% } %>
+
+      <form method="POST" action="/register">
+        <div class="baris-isian">
+          <label class="isian" for="nama">Nama Lengkap</label>
+          <input type="text" id="nama" name="nama" value="<%= nilai.nama || '' %>" required autofocus>
+        </div>
+        <div class="baris-isian">
+          <label class="isian" for="kelas">Kelas (opsional)</label>
+          <input type="text" id="kelas" name="kelas" value="<%= nilai.kelas || '' %>" placeholder="Contoh: XI RPL 1">
+        </div>
+        <div class="baris-isian">
+          <label class="isian" for="username">Username</label>
+          <input type="text" id="username" name="username" value="<%= nilai.username || '' %>" autocomplete="username" required>
+        </div>
+        <div class="baris-isian">
+          <label class="isian" for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="new-password" required>
+        </div>
+        <div class="baris-isian">
+          <label class="isian" for="konfirmasi_password">Konfirmasi Password</label>
+          <input type="password" id="konfirmasi_password" name="konfirmasi_password" autocomplete="new-password" required>
+        </div>
+        <button class="tombol" type="submit">Daftar</button>
+      </form>
+
+      <p class="redup" style="margin-top: 14px;">
+        Sudah punya akun? <a href="/login.ejs">Masuk di sini</a>
+      </p>
+    </div>
+  </div>
+</main>
+<%- include('partials/foot') %>

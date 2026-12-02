@@ -1,0 +1,66 @@
+<%- include('../partials/head', { judul: 'Pengajuan' }) %>
+<main id="isi" class="halaman">
+  <div class="kepala">
+    <h1>Pengajuan siswa</h1>
+    <p><%= daftar.length %> pengajuan, yang terbaru diperbarui di paling atas.</p>
+  </div>
+  
+  <div class="rekap-status">
+  <div>
+    <span>Belum Ditinjau</span>
+    <strong><%= rekapStatus.belum_ditinjau %></strong>
+  </div>
+  <div>
+    <span>Perlu Komunikasi</span>
+    <strong><%= rekapStatus.perlu_komunikasi %></strong>
+  </div>
+  <div>
+    <span>Dirujuk BK</span>
+    <strong><%= rekapStatus.dirujuk_bk %></strong>
+  </div>
+  <div>
+    <span>Dalam Pendampingan</span>
+    <strong><%= rekapStatus.dalam_pendampingan %></strong>
+  </div>
+  <div>
+    <span>Selesai</span>
+    <strong><%= rekapStatus.selesai %></strong>
+  </div>
+</div>
+
+  <br><a href="/petugas/dashboard/export-excel">
+    <button type="button" style="width: 100px; height: 40px; background-color: #1F6B5E; border-radius: 5px; border: none; color: white;">Export ke Excel (.xlsx)</button>
+  </a><br><br>
+
+  <% if (daftar.length === 0) { %>
+    <div class="panel kosong">
+      <p>Belum ada pengajuan. Pengajuan akan muncul di sini setelah siswa mengisi formulir.</p>
+    </div>
+  <% } else { %>
+    <div class="tabel-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Nama</th>
+            <th scope="col">Kelas</th>
+            <th scope="col">Status</th>
+            <th scope="col">Diperbarui</th>
+            <th scope="col"><span class="lewati-teks">Aksi</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% daftar.forEach(function(d) { %>
+            <tr>
+              <td><a href="/petugas/pengajuan/<%= d.id %>"><%= d.nama %></a></td>
+              <td><%= d.kelas || '-' %></td>
+              <td><span class="lencana st-<%= d.status %>"><%= label.status[d.status] %></span></td>
+              <td class="waktu"><%= d.updated_at.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) %></td>
+              <td><a href="/petugas/pengajuan/<%= d.id %>">Buka</a></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</main>
+<%- include('../partials/foot') %>

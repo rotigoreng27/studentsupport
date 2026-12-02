@@ -1,0 +1,73 @@
+<%- include('../partials/head', { judul: 'Detail pengajuan' }) %>
+<main id="isi" class="halaman">
+  <a class="kembali" href="/petugas/pengajuan">&larr; Semua pengajuan</a>
+<br>
+  
+<br>
+  <div class="kepala">
+    <h1><%= p.nama %></h1>
+    <p>Kelas <%= p.kelas || '-' %></p>
+  </div>
+
+  <% if (tersimpan) { %>
+    <div class="pemberitahuan sukses" role="status">Perubahan tersimpan.</div>
+  <% } %>
+  <% if (error) { %>
+    <div class="pemberitahuan galat" role="alert"><%= error %></div>
+  <% } %>
+
+  <div class="dua-kolom">
+    <section class="panel" aria-labelledby="judul-jawaban">
+      <h2 id="judul-jawaban">Jawaban siswa</h2>
+      <dl class="jawaban">
+        <div><dt>Alamat</dt><dd><%= p.alamat %></dd></div>
+        <div><dt>Status tinggal</dt><dd><%= label.status_tinggal[p.status_tinggal] %></dd></div>
+        <div><dt>Kondisi hunian</dt><dd><%= label.kondisi_hunian[p.kondisi_hunian] %></dd></div>
+        <div><dt>Kondisi keluarga</dt><dd><%= label.kondisi_keluarga[p.kondisi_keluarga] %></dd></div>
+        <div><dt>Hal yang disampaikan siswa</dt><dd class="panjang"><%= p.kendala || '-' %></dd></div>
+        <div><dt>Terakhir diperbarui</dt><dd><%= p.updated_at.toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' }) %></dd></div>
+      <% if (p.foto) { %>
+  <div>
+    <p><strong>Foto Pendukung:</strong></p>
+    <img src="<%= p.foto %>" alt="Foto pengajuan siswa" style="max-width: 360px; height: auto; border-radius: 6px;">
+  </div>
+<% } else { %>
+  <p><em>Tidak ada foto yang dilampirkan.</em></p>
+<% } %>
+      </dl>
+    </section>
+
+    <section class="panel" aria-labelledby="judul-tindak">
+      <h2 id="judul-tindak">Tindak lanjut</h2>
+      <form method="POST" action="/petugas/pengajuan/<%= p.id %>">
+        <div class="baris-isian">
+          <label class="isian" for="status">Status</label>
+          <select id="status" name="status">
+            <% statusList.forEach(function(s) { %>
+              <option value="<%= s %>" <%= p.status === s ? 'selected' : '' %>><%= label.status[s] %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="baris-isian">
+          <label class="isian" for="pesan_siswa">
+            Pesan untuk siswa
+            <span class="penanda penanda-siswa">Terlihat oleh siswa</span>
+          </label>
+          <textarea id="pesan_siswa" name="pesan_siswa" maxlength="2000"><%= p.pesan_siswa || '' %></textarea>
+        </div>
+
+        <div class="baris-isian">
+          <label class="isian" for="catatan_internal">
+            Catatan internal
+            <span class="penanda penanda-internal">Hanya petugas</span>
+          </label>
+          <textarea id="catatan_internal" class="internal" name="catatan_internal" maxlength="2000"><%= p.catatan_internal || '' %></textarea>
+        </div>
+
+        <button class="tombol" type="submit">Simpan perubahan</button>
+      </form>
+    </section>
+  </div>
+</main>
+<%- include('../partials/foot') %>

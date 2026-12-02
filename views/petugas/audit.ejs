@@ -1,0 +1,43 @@
+<%- include('../partials/head', { judul: 'Riwayat' }) %>
+<main id="isi" class="halaman">
+  <div class="kepala">
+    <h1>Riwayat aktivitas</h1>
+    <p>200 aktivitas terakhir, yang terbaru di paling atas.</p>
+  </div>
+
+  <% if (log.length === 0) { %>
+    <div class="panel kosong">
+      <p>Belum ada aktivitas yang tercatat.</p>
+    </div>
+  <% } else { %>
+    <div class="tabel-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Waktu</th>
+            <th scope="col">Siapa</th>
+            <th scope="col">Peran</th>
+            <th scope="col">Aksi</th>
+            <th scope="col">Pengajuan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% log.forEach(function(l) { %>
+            <tr>
+              <td class="waktu"><%= l.waktu.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'medium' }) %></td>
+              <td><%= l.nama %></td>
+              <td><%= l.role %></td>
+              <td><span class="chip"><%= label.aksi[l.aksi] %></span></td>
+              <td>
+                <% if (l.pengajuan_id) { %>
+                  <a href="/petugas/pengajuan/<%= l.pengajuan_id %>">Pengajuan <%= l.pengajuan_id %></a>
+                <% } else { %>-<% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</main>
+<%- include('../partials/foot') %>

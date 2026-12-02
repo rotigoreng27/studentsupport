@@ -1,0 +1,108 @@
+<%- include('../partials/head', { judul: 'Formulir' }) %>
+<%
+  const pertanyaan = [
+    { nama: 'status_tinggal', teks: 'Saat ini kamu tinggal di mana?' },
+    { nama: 'kondisi_hunian', teks: 'Bagaimana kondisi tempat tinggalmu?' },
+    { nama: 'kondisi_keluarga', teks: 'Bagaimana kondisi keluargamu di rumah?' },
+  ];
+  const adaFotoLama = Boolean(data && data.foto);
+  const urlFotoLama = adaFotoLama ? data.foto : '';
+%>
+<main id="isi" class="halaman halaman-sempit">
+  <div class="kepala">
+    <h1>Ceritakan kondisimu</h1>
+  </div>
+
+  <div class="catatan">
+    <p>Isian ini bersifat pribadi dan hanya dilihat petugas yang berwenang. Tidak ada jawaban yang benar atau salah. Kalau ada pertanyaan yang tidak ingin kamu jawab, pilih "Saya tidak ingin menjawab". Kamu tetap bisa mengirim.</p>
+  </div>
+
+  <% if (tersimpan) { %>
+    <div class="pemberitahuan sukses" role="status">Jawabanmu tersimpan. Kamu boleh mengubahnya kapan saja.</div>
+  <% } %>
+  <% if (error) { %>
+    <div class="pemberitahuan galat" role="alert"><%= error %></div>
+  <% } %>
+
+  <form method="POST" action="/siswa/formulir" enctype="multipart/form-data">
+    <div class="baris-isian">
+      <label class="isian" for="alamat">Alamat tempat tinggal saat ini</label>
+      <input type="text" id="alamat" name="alamat" maxlength="255" value="<%= data.alamat || '' %>" required>
+    </div>
+
+    <% pertanyaan.forEach(function(q) { %>
+      <fieldset class="pertanyaan">
+        <legend><%= q.teks %></legend>
+        <div class="pilihan">
+          <% pilihan[q.nama].forEach(function(p) { %>
+            <label class="kartu-pilihan <%= p === 'tidak_ingin_menjawab' ? 'netral' : '' %>">
+              <input type="radio" name="<%= q.nama %>" value="<%= p %>" <%= data[q.nama] === p ? 'checked' : '' %> required>
+              <span><%= label[q.nama][p] %></span>
+            </label>
+          <% }) %>
+        </div>
+      </fieldset>
+    <% }) %>
+
+    <div class="baris-isian">
+      <label class="isian" for="foto">Foto Pendukung (JPG/PNG/WEBP, maks. 5 MB)</label>
+      <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp">
+    </div>
+
+    <div
+      id="preview-wrapper"
+      data-foto-lama="<%= urlFotoLama %>"
+      <% if (!adaFotoLama) { %>hidden<% } %>
+      style="margin-top: 10px;"
+    >
+      <p><strong>Pratinjau Foto:</strong></p>
+      <img
+        id="preview-foto"
+        src="<%= urlFotoLama %>"
+        alt="Pratinjau foto pengajuan"
+        style="max-width: 320px; height: auto; border-radius: 6px; display: block;"
+      >
+    </div>
+
+    <br>
+    <div class="baris-isian">
+      <label class="isian" for="kendala">
+        Ada hal lain yang ingin kamu sampaikan?
+        <span class="bantuan">Boleh dikosongkan.</span>
+      </label>
+      <textarea id="kendala" name="kendala" maxlength="1000"><%= data.kendala || '' %></textarea>
+    </div>
+
+    <button class="tombol" type="submit">Simpan jawaban</button>
+  </form>
+</main>
+
+<script>
+  const inputFoto = document.getElementById('foto');
+  const previewWrapper = document.getElementById('preview-wrapper');
+  const previewFoto = document.getElementById('preview-foto');
+  const fotoLama = previewWrapper.dataset.fotoLama || '';
+  let objectUrlAktif = null;
+
+  inputFoto.addEventListener('change', function (event) {
+    const file = event.target.files && event.target.files[0];
+
+    if (objectUrlAktif) {
+      URL.revokeObjectURL(objectUrlAktif);
+      objectUrlAktif = null;
+    }
+
+    if (file) {
+      objectUrlAktif = URL.createObjectURL(file);
+      previewFoto.src = objectUrlAktif;
+      previewWrapper.hidden = false;
+    } else if (fotoLama) {
+      previewFoto.src = fotoLama;
+      previewWrapper.hidden = false;
+    } else {
+      previewFoto.removeAttribute('src');
+      previewWrapper.hidden = true;
+    }
+  });
+</script>
+<%- include('../partials/foot') %>

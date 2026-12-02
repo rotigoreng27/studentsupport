@@ -1,0 +1,44 @@
+<%
+  const pengguna = locals.user || null;
+  const hal = locals.halaman || '';
+  const beranda = !pengguna ? '/login' : (pengguna.role === 'siswa' ? '/siswa/status' : '/petugas/pengajuan');
+  const aktif = (p) => hal.startsWith(p) ? 'aria-current="page"' : '';
+  const sembunyikanBilah = locals.tanpaBilah === true;
+%>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= judul %> | Dukungan Siswa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="lewati" href="#isi">Langsung ke isi halaman</a>
+  <% if (!sembunyikanBilah) { %>
+  <header class="bilah">
+    <div class="bilah-isi">
+      <a class="merek" href="<%= beranda %>">Dukungan Siswa</a>
+      <% if (pengguna) { %>
+        <nav class="menu" aria-label="Menu utama">
+          <% if (pengguna.role === 'siswa') { %>
+            <a href="/siswa/formulir" <%- aktif('/siswa/formulir') %>>Formulir</a>
+            <a href="/siswa/status" <%- aktif('/siswa/status') %>>Status</a>
+          <% } else { %>
+            <a href="/petugas/pengajuan" <%- aktif('/petugas/pengajuan') %>>Pengajuan</a>
+            <a href="/petugas/audit-log" <%- aktif('/petugas/audit-log') %>>Riwayat</a>
+          <% } %>
+        </nav>
+        <div class="akun-area">
+          <span class="akun"><%= pengguna.nama %></span>
+          <form method="POST" action="/logout">
+            <button type="submit" class="tombol tombol-teks">Keluar</button>
+          </form>
+        </div>
+      <% } %>
+    </div>
+  </header>
+  <% } %>

@@ -1,0 +1,30 @@
+<%- include('partials/head', { judul: 'Masuk', tanpaBilah: true }) %>
+<main id="isi" class="masuk">
+  <div class="masuk-kotak">
+    <span class="merek">Dukungan Siswa</span>
+    <div class="panel">
+      <h1>Masuk</h1>
+      <p class="redup">Gunakan akun yang diberikan sekolah.</p>
+
+      <% if (error) { %>
+        <div class="pemberitahuan galat" role="alert"><%= error %></div>
+      <% } %>
+
+      <form method="POST" action="/login">
+        <div class="baris-isian">
+          <label class="isian" for="username">Username</label>
+          <input type="text" id="username" name="username" autocomplete="username" required autofocus>
+        </div>
+        <div class="baris-isian">
+          <label class="isian" for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" required>
+        </div>
+        <button class="tombol" type="submit">Masuk</button>
+      </form>
+      <p class="redup" style="margin-top: 14px;">
+        Belum punya akun? <a href="/register">Daftar akun siswa</a>
+      </p>
+    </div>
+  </div>
+</main>
+<%- include('partials/foot') %>

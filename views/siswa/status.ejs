@@ -1,0 +1,40 @@
+<%- include('../partials/head', { judul: 'Status' }) %>
+<%
+  const keterangan = {
+    belum_ditinjau: 'Jawabanmu sudah kami terima dan akan segera dibaca.',
+    perlu_komunikasi: 'Kami ingin berbincang denganmu.',
+    dirujuk_bk: 'Kami mengarahkanmu untuk bertemu guru BK.',
+    dalam_pendampingan: 'Kamu sedang didampingi.',
+    selesai: 'Proses ini sudah selesai.',
+  };
+%>
+<main id="isi" class="halaman halaman-sempit">
+  <div class="kepala">
+    <h1>Status pengajuanmu</h1>
+  </div>
+
+  <% if (!pengajuan) { %>
+    <div class="panel kosong">
+      <p>Kamu belum mengisi formulir. Kapan pun siap, kamu bisa mulai dari sini.</p>
+      <a class="tombol" href="/siswa/formulir">Isi formulir</a>
+    </div>
+  <% } else { %>
+    <div class="panel">
+      <div class="status-besar">
+        <span class="lencana st-<%= pengajuan.status %>"><%= label.status[pengajuan.status] %></span>
+      </div>
+      <p><%= keterangan[pengajuan.status] %></p>
+      <p class="redup">Diperbarui <%= pengajuan.updated_at.toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' }) %></p>
+
+      <h2>Pesan untukmu</h2>
+      <% if (pengajuan.pesan_siswa) { %>
+        <div class="pesan"><%= pengajuan.pesan_siswa %></div>
+      <% } else { %>
+        <p class="redup">Belum ada pesan baru dari petugas.</p>
+      <% } %>
+    </div>
+
+    <p style="margin-top:1.25rem"><a href="/siswa/formulir">Lihat atau ubah jawabanku</a></p>
+  <% } %>
+</main>
+<%- include('../partials/foot') %>
